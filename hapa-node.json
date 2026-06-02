@@ -1,0 +1,33 @@
+{
+  "node_type": "hapa-lito",
+  "display_name": ".hapaLiTo",
+  "description": "Native Apple Silicon image-to-3D generation node using Apple LiTo with queue, preview, and Hypercore-ready Cards.",
+  "default_port": 8759,
+  "auth_type": "loopback_bearer",
+  "launch_config": {
+    "command": "PYTHONPATH=python python3 -m hapa_lito_node.cli serve --port 8759",
+    "cwd": "${HAPA_LITO_ROOT:-.}"
+  },
+  "requirements": {
+    "python": ">=3.11",
+    "apple_silicon": true,
+    "lito_model_license": "research_only"
+  },
+  "endpoints": {
+    "health": "/health",
+    "local_session": "/local/session",
+    "capabilities": "/capabilities",
+    "commands": "/v1/commands",
+    "tasks": "/v1/tasks",
+    "assets": "/v1/assets",
+    "events": "/v1/events",
+    "telemetry": "/v1/telemetry",
+    "docs": "/v1/docs"
+  },
+  "parity": {
+    "api": true,
+    "cli": true,
+    "swift_core": true,
+    "swiftui_shell": true
+  }
+}

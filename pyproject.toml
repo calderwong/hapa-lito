@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hapa-lito"
+version = "0.1.0"
+description = "Hapa LiTo node for native Apple Silicon image-to-3D asset generation"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.27",
+  "pydantic>=2.6"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9"
+]
+
+lito = [
+  "pillow",
+  "numpy",
+  "torch",
+  "mlx"
+]
+
+[project.scripts]
+hapa-lito = "hapa_lito_node.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+
+[tool.setuptools.packages.find]
+where = ["python"]

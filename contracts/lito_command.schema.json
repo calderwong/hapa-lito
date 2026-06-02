@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hapa.local/contracts/lito_command.schema.json",
+  "title": "Hapa LiTo Command Envelope",
+  "type": "object",
+  "required": ["api_version", "command", "payload"],
+  "additionalProperties": true,
+  "properties": {
+    "api_version": {
+      "type": "string",
+      "enum": ["1.0", "v1"]
+    },
+    "command_id": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "string"
+    },
+    "command": {
+      "type": "string",
+      "enum": [
+        "generate.3d_asset",
+        "capabilities.get",
+        "tasks.get",
+        "tasks.list",
+        "assets.get",
+        "assets.list",
+        "docs.read"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "description": "Compatibility alias for older Hapa v1 envelopes."
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["browse", "forge", "navigate", "compose"]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "input_paths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "output_format": {
+          "type": "string",
+          "enum": ["ply", "spz", "glb", "obj"]
+        },
+        "quality": {
+          "type": "string",
+          "enum": ["standard", "high"]
+        },
+        "mint_as_card": {
+          "type": "boolean"
+        },
+        "queue": {
+          "type": "boolean"
+        },
+        "engine": {
+          "type": "string",
+          "enum": ["stub", "lito-mlx"]
+        }
+      }
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "options": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+.DS_Store
+.node_token
+.venv/
+.pixi/
+__pycache__/
+*.pyc
+*.egg-info/
+data/
+dist/
+build/
+.build/
+DerivedData/
+*.xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+artifacts/
+output/
+temp/

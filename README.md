@@ -1,0 +1,179 @@
+# .hapaLiTo
+
+`.hapaLiTo` is a Hapa Protocol node for Apple LiTo image-to-3D generation. It accepts a single image or a folder of images, queues generation work, exports validated 3D assets, and mints provenance-rich Hypercore-ready Cards.
+
+Status: scaffold with verified queue, API/CLI command parity, stub asset generation, card manifests, and a LiTo MLX adapter seam. The real LiTo engine is gated by the upstream Apple `ml-lito` environment and model license.
+
+## Hapa Invariants
+
+- Integrity > Flow > Form > Decoration.
+- One canonical command spine feeds API, CLI, and SwiftUI.
+- Hypercore/P2P is network truth; SQLite is local query truth.
+- UI state must reflect real task, asset, license, and engine status.
+- Generated artifacts stay outside Git.
+
+## Quick Start
+
+```bash
+cd <hapa-lito repo>
+./scripts/bootstrap_python.sh
+PYTHON_BIN=.venv/bin/python ./scripts/smoke_bounded.sh
+```
+
+Run the node:
+
+```bash
+PYTHONPATH=python python3 -m hapa_lito_node.cli serve --port 8759
+```
+
+Submit a stub generation:
+
+```bash
+PYTHONPATH=python python3 -m hapa_lito_node.cli generate \
+  --input-path /path/to/image.png \
+  --output-format ply \
+  --quality standard \
+  --wait
+```
+
+## Command Contract
+
+```json
+{
+  "api_version": "1.0",
+  "command": "generate.3d_asset",
+  "payload": {
+    "input_paths": ["string"],
+    "output_format": "glb",
+    "quality": "standard",
+    "mint_as_card": true,
+    "queue": true
+  }
+}
+```
+
+Compatibility note: `.hapaLiTo` also accepts existing Hapa `v1/kind` envelopes so `.hapaTrellis`, `.hapaDrama`, and older node clients can call it without schema drift.
+
+## Native Outputs
+
+Apple LiTo's macOS demo path natively produces Gaussian-splat-style `PLY` and optional `SPZ` assets. `.hapaLiTo` treats those as first-class LiTo outputs. `GLB` and `OBJ` are contract-supported but require a conversion adapter before they should be marked production-verified.
+
+## LiTo Engine
+
+Set these when the upstream Apple repo is installed:
+
+```bash
+export HAPA_LITO_ENGINE=lito-mlx
+export HAPA_LITO_ML_LITO_PATH=/path/to/ml-lito
+export HAPA_LITO_CHECKPOINT_URL=https://ml-site.cdn-apple.com/models/lito/lito_dit_rgba.ckpt
+```
+
+Then run:
+
+```bash
+PYTHONPATH=python python3 -m hapa_lito_node.cli doctor
+```
+
+The adapter imports the upstream `demos/lito/fastapi_lito_demo.py` functions directly and keeps Hapa's loopback auth, queue, provenance, and telemetry around the model.
+
+For the full Apple Pixi runtime:
+
+```bash
+cd "$HAPA_LITO_ML_LITO_PATH"
+pixi install
+pixi run python -m pip install "git+https://github.com/nianticlabs/spz.git"
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
+  MACOSX_DEPLOYMENT_TARGET=11.0 CC=clang CXX=clang++ \
+  pixi run python -m pip install --no-build-isolation "git+https://github.com/facebookresearch/pytorch3d.git@stable"
+```
+
+Launch the real LiTo-backed node:
+
+```bash
+scripts/launch_hapa_lito_lito.sh
+```
+
+Run a bounded real-engine smoke:
+
+```bash
+scripts/lito_real_smoke.sh
+```
+
+The smoke defaults to 12 sampling steps, matching the node's `standard` quality
+path. You can override it with `HAPA_LITO_SMOKE_STEPS`.
+
+For local verification where first-run compilation is the bottleneck, add
+`HAPA_LITO_DISABLE_TORCH_COMPILE=1`. The production launcher leaves the Apple
+demo's default compile path enabled.
+
+The first real run downloads Apple checkpoints: about 7.0 GiB for `lito_dit_rgba.ckpt` and about 1.1 GiB for `lito_new.ckpt`.
+
+## Xcode
+
+Generate and build the Xcode project:
+
+```bash
+cd <hapa-lito repo>
+xcodegen generate
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
+  xcodebuild -project HapaLiTo.xcodeproj -scheme HapaLiToApp -configuration Debug -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build
+```
+
+Desktop launcher:
+
+```bash
+scripts/launch_hapa_lito_desktop.sh
+```
+
+This starts or reuses the real LiTo backend on `127.0.0.1:8759`, builds the
+SwiftUI app into local `DerivedData/` if needed, and opens `HapaLiTo.app`. When
+the backend is not already running, the launcher opens a Terminal-backed server
+session so macOS privacy controls allow access to the Desktop node checkout,
+the configured LiTo repo and the local model cache.
+Double-click launchers are installed at:
+
+```text
+$HOME/Desktop/Launch Hapa LiTo.command
+$HOME/Desktop/Launch Hapa LiTo.app
+```
+
+## Cross-Node Benchmarks
+
+Shared `.hapaLiTo` / `.hapaTrellis` benchmark cases live in:
+
+```text
+<hapa-lito repo>/benchmarks
+```
+
+Run stub parity:
+
+```bash
+python3 benchmarks/hapa3d_benchmark.py --mode stub
+```
+
+Run one real cross-node case:
+
+```bash
+python3 benchmarks/hapa3d_benchmark.py --mode real --case alpha-ring
+```
+
+Run the known Trellis shoe reference through both nodes:
+
+```bash
+python3 benchmarks/hapa3d_benchmark.py --mode real --case shoe-reference
+```
+
+## License Truth
+
+Apple's LiTo model license is research-only. `.hapaLiTo` exposes this in `/capabilities`, generated card provenance, and docs. Do not represent LiTo model outputs as commercially cleared unless the model license changes or a separate licensed model is configured.
+
+## Hypercore Card Minting
+
+By default the node writes a card manifest into each run directory. To append cards into a Hypercore storage root, set:
+
+```bash
+export HAPA_LITO_HYPERCORE_STORAGE_DIR=/path/to/hapa/hypercore/storage
+export HAPA_LITO_NODE_MODULES_DIR=/path/to/hapa-dev-proto/node_modules
+```
+
+When configured, `.hapaLiTo` creates one card core and appends a `card-index` record into `card-library`.
