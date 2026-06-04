@@ -163,6 +163,15 @@ Run the known Trellis shoe reference through both nodes:
 python3 benchmarks/hapa3d_benchmark.py --mode real --case shoe-reference
 ```
 
+## Related Hapa nodes
+
+- [Hapa Avatar Node](https://github.com/calderwong/hapa-avatar-node) — Avatar/phamiliar lineage node that can use LiTo image-to-3D assets.
+- [Hapa Anvil Node](https://github.com/calderwong/hapa-anvil-node) — Card forge/evaluation node for minted 3D asset cards and provenance manifests.
+- [Hapa MLX Station](https://github.com/calderwong/hapa-mlx-station) — Apple Silicon media station adjacent to LiTo model/runtime work.
+- [Hapa Space](https://github.com/calderwong/hapa-space) — Unity runtime where generated 3D assets can become fleet or interior objects.
+- [Hapa Telemetry Node](https://github.com/calderwong/hapa-telemetry-node) — Discovery and runtime status surface for this local service.
+- [Overwatch](https://github.com/calderwong/overwatch) — Operations tracker for model-license gates, smoke tests, and generated-asset review.
+
 ## License Truth
 
 Apple's LiTo model license is research-only. `.hapaLiTo` exposes this in `/capabilities`, generated card provenance, and docs. Do not represent LiTo model outputs as commercially cleared unless the model license changes or a separate licensed model is configured.
