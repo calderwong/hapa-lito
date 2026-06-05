@@ -200,3 +200,13 @@ export HAPA_LITO_NODE_MODULES_DIR=/path/to/hapa-dev-proto/node_modules
 ```
 
 When configured, `.hapaLiTo` creates one card core and appends a `card-index` record into `card-library`.
+
+<!-- HAPA_NODE_ATLAS_DEMO:START -->
+## See It In Action
+
+<a href="https://calderwong.github.io/hapa-node-atlas/">
+  <img src="https://calderwong.github.io/hapa-node-atlas/assets/atalas-hero-loop-poster.jpg" alt="Hapa Node Atlas live demo" width="360">
+</a>
+
+[Open the Hapa Node Atlas demo](https://calderwong.github.io/hapa-node-atlas/)
+<!-- HAPA_NODE_ATLAS_DEMO:END -->
