@@ -4,6 +4,15 @@
 
 Status: scaffold with verified queue, API/CLI command parity, stub asset generation, card manifests, and a LiTo MLX adapter seam. The real LiTo engine is gated by the upstream Apple `ml-lito` environment and model license.
 
+## Ownership and upstream attribution
+
+| Role | Source | What it owns |
+| --- | --- | --- |
+| Hapa LiTo node | This repository | Hapa auth, queue, persistence, Cards, telemetry, UI/API/CLI, desktop shells, stub engine, and LiTo adapter. |
+| Upstream Apple LiTo | [apple/ml-lito](https://github.com/apple/ml-lito) | LiTo research, model/checkpoints, demo code, native outputs, setup, and upstream performance/quality claims. |
+
+**Hapa relationship: Integrated.** Hapa does not claim authorship of Apple LiTo. The Hapa-owned contribution is the surrounding node contract and ecosystem integration; the real engine remains governed by Apple’s repository and model license.
+
 ## Hapa Invariants
 
 - Integrity > Flow > Form > Decoration.
