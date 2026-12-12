@@ -1,4 +1,7 @@
 {
+  "id": "hapa-lito",
+  "name": ".hapaLiTo",
+  "intention": "Native Apple Silicon image-to-3D generation node using Apple LiTo with queue, preview, and Hypercore-ready Cards.",
   "node_type": "hapa-lito",
   "display_name": ".hapaLiTo",
   "description": "Native Apple Silicon image-to-3D generation node using Apple LiTo with queue, preview, and Hypercore-ready Cards.",
