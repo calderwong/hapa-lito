@@ -1,5 +1,7 @@
 # .hapaLiTo
 
+[Interface coverage and verification](docs/FEATURE_PARITY.md)
+
 `.hapaLiTo` is a Hapa Protocol node for Apple LiTo image-to-3D generation. It accepts a single image or a folder of images, queues generation work, exports validated 3D assets, and mints provenance-rich Hypercore-ready Cards.
 
 Status: scaffold with verified queue, API/CLI command parity, stub asset generation, card manifests, and a LiTo MLX adapter seam. The real LiTo engine is gated by the upstream Apple `ml-lito` environment and model license.
