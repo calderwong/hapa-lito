@@ -10,6 +10,8 @@ Use Hapa as an artist kit. Apps and nodes are work surfaces or specialized paint
 Calder welcomes **for-profit and nonprofit teams and organizations** to suggest a clearly attributed ecosystem presence, service integration, public-interest pilot, connector, Card/Deck, agent route, or future decentralized-commerce experiment. This is an open invitation to explore, not a promise of partnership, acceptance, compatibility, decentralization, funding, commerce capability, or commercial outcome. Canonical guidance: `$HAPA_FRONT_DOOR_ROOT/docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md` ([public copy](https://github.com/calderwong/hapa/blob/main/docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md)).
 <!-- HAPA_ECOSYSTEM_CONTEXT_END -->
 
+[Interface coverage and verification](docs/FEATURE_PARITY.md)
+
 `.hapaLiTo` is a Hapa Protocol node for Apple LiTo image-to-3D generation. It accepts a single image or a folder of images, queues generation work, exports validated 3D assets, and mints provenance-rich Hypercore-ready Cards.
 
 Status: scaffold with verified queue, API/CLI command parity, stub asset generation, card manifests, and a LiTo MLX adapter seam. The real LiTo engine is gated by the upstream Apple `ml-lito` environment and model license.
@@ -22,6 +24,20 @@ Status: scaffold with verified queue, API/CLI command parity, stub asset generat
 | Upstream Apple LiTo | [apple/ml-lito](https://github.com/apple/ml-lito) | LiTo research, model/checkpoints, demo code, native outputs, setup, and upstream performance/quality claims. |
 
 **Hapa relationship: Integrated.** Hapa does not claim authorship of Apple LiTo. The Hapa-owned contribution is the surrounding node contract and ecosystem integration; the real engine remains governed by Apple’s repository and model license.
+
+## Hapa Ecosystem Context
+
+<p>
+  <img src="docs/assets/hapa-ecosystem-context/overview.jpg" alt="Hapa ecosystem context visual showing modular nodes, human and AI-agent interfaces, Hapa Cards, avatar-agents, Second Brain, and wiki enrichment loop" width="100%">
+</p>
+
+Hapa is built as a constellation of modular nodes. Each node owns a focused capability, but participates in a shared protocol for provenance, handoff, cards, memory, and operations.
+
+Every node is designed for both human operators and AI agents. The target contract is three surfaces: a UI for direct human review/control, an API for node-to-node and agent calls, and a CLI for scripted runs, audits, and handoffs. Individual repos may be at different maturity levels, but the public contract is that humans and agents can inspect, operate, and verify the node.
+
+Hapa nodes power AI agents and avatar-agents that build new nodes and enhance existing ones. As work moves through the ecosystem, it is mined for utility, wisdom, and repeatable logic, then distilled into Hapa Cards: portable packets of skills, context, memories, and operational patterns.
+
+Humans and AIs use Hapa Cards to discuss, ideate, prototype, and deploy increasingly complex workflows through a playable, card-collecting mechanic. Collaboration history, skills, work artifacts, and canonical decisions are stored in [hapa-second-brain](https://github.com/calderwong/hapa-second-brain), enriched into [Hapa Worldbuilding Wiki](https://github.com/calderwong/hapa-worldbuilding-wiki) entries, and converted back into cards. Avatar-agents can also be combined or specialized into purpose-built identities with their own storage, lore, canon, card decks, skills, and protocols.
 
 ## Hapa Invariants
 
@@ -205,3 +221,13 @@ export HAPA_LITO_NODE_MODULES_DIR=/path/to/hapa-dev-proto/node_modules
 ```
 
 When configured, `.hapaLiTo` creates one card core and appends a `card-index` record into `card-library`.
+
+<!-- HAPA_NODE_ATLAS_DEMO:START -->
+## See It In Action
+
+<a href="https://calderwong.github.io/hapa-node-atlas/">
+  <img src="https://calderwong.github.io/hapa-node-atlas/assets/atalas-hero-loop-poster.jpg" alt="Hapa Node Atlas live demo" width="360">
+</a>
+
+[Open the Hapa Node Atlas demo](https://calderwong.github.io/hapa-node-atlas/)
+<!-- HAPA_NODE_ATLAS_DEMO:END -->
