@@ -231,3 +231,7 @@ When configured, `.hapaLiTo` creates one card core and appends a `card-index` re
 
 [Open the Hapa Node Atlas demo](https://calderwong.github.io/hapa-node-atlas/)
 <!-- HAPA_NODE_ATLAS_DEMO:END -->
+
+## License
+
+[MIT](LICENSE): free to use, change and sell. The notice stays with it. Who made it, what is in it from others and what is not given: [NOTICE.md](NOTICE.md). Why this license: [Licenses and credit](https://github.com/calderwong/hapa/blob/main/docs/LICENSING.md).
